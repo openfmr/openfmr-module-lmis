@@ -7,6 +7,8 @@
 # =============================================================================
 
 spring:
+  main:
+    allow-circular-references: true
   datasource:
     url: "jdbc:postgresql://lmis-postgres:5432/lmis_hapi"
     username: lmis_admin
@@ -14,15 +16,21 @@ spring:
     driverClassName: org.postgresql.Driver
   jpa:
     properties:
-      hibernate.dialect: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect
-      hibernate.format_sql: false
-      hibernate.show_sql: false
-      hibernate.hbm2ddl.auto: update
-      hibernate.jdbc.batch_size: 20
-      hibernate.cache.use_query_cache: false
-      hibernate.cache.use_second_level_cache: false
-      hibernate.cache.use_structured_entries: false
-      hibernate.cache.use_minimal_puts: false
+      hibernate:
+        dialect: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgres94Dialect
+        format_sql: false
+        show_sql: false
+        hbm2ddl:
+          auto: update
+        jdbc:
+          batch_size: 20
+        cache:
+          use_query_cache: false
+          use_second_level_cache: false
+          use_structured_entries: false
+          use_minimal_puts: false
+      search:
+        enabled: false
 
 hapi:
   fhir:

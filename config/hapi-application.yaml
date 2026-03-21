@@ -45,6 +45,16 @@ hapi:
     server_name: "OpenFMR Logistics Management Information System (LMIS)"
     server_address: "http://lmis-fhir-server:8080/fhir"
 
+    tester:
+      home:
+        name: OpenFMR LMIS
+        server_address: "http://lmis-fhir-server:8080/fhir"
+        fhir_version: R4
+    cors:
+      allow_Credentials: true
+      allowed_origin:
+        - "*"
+
     # -------------------------------------------------------------------------
     # Validation: Enforce basic FHIR resource structure validation
     # -------------------------------------------------------------------------
